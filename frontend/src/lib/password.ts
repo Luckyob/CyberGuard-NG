@@ -1,42 +1,27 @@
 
-export interface PasswordAssessmentResponse {
-  score: number;
-  strength: string;
-  entropy_bits: number;
-  estimated_crack_resistance: string;
-  findings: string[];
-  recommendations: string[];
-  assessed_locally: boolean;
-}
+import { api } from "./api";
+import { getAccessToken } from "./auth";
+import type {
+  PasswordAssessmentRequest,
+  PasswordAssessmentResponse,
+} from "./types";
 
 export async function assessPassword(
-  password: string
+  password: string,
+  signal?: AbortSignal
 ): Promise<PasswordAssessmentResponse> {
-  const baseUrl =
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://localhost:8000";
+  const token = getAccessToken();
 
-  const response = await fetch(
-    `${baseUrl}/api/v1/password/assess`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ password }),
-    }
-  );
-
-  const data = await response.json().catch(() => null);
-
-  if (!response.ok) {
-    const message =
-      typeof data?.detail === "string"
-        ? data.detail
-        : "Password assessment failed. Please try again.";
-
-    throw new Error(message);
+  if (!token) {
+    throw new Error("Your session has expired. Please sign in again.");
   }
 
-  return data as PasswordAssessmentResponse;
+  const payload: PasswordAssessmentRequest = { password };
+
+  return api.post<PasswordAssessmentResponse>(
+    "/api/v1/password/assess",
+    payload,
+    token,
+    signal
+  );
 }
