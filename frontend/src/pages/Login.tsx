@@ -1,73 +1,121 @@
 
 import { useState, type FormEvent } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import {
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  LockKeyhole,
+  Activity,
+  ScanSearch,
+  LoaderCircle,
+  CheckCircle2,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { ApiError } from "../lib/api";
 
-const Login = () => {
+function Login() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, isAuthenticated, isLoading } = useAuth();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const successMessage = (
-    location.state as { message?: string } | null
-  )?.message;
+  const registered = new URLSearchParams(location.search).get("registered");
 
-  const destination = (
-    location.state as { from?: { pathname?: string } } | null
-  )?.from?.pathname || "/dashboard";
-
-  if (isLoading) {
-    return <div className="auth-loading">Checking your session...</div>;
-  }
-
-  if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    setIsSubmitting(true);
+
+    if (!email.trim() || !password) {
+      setError("Please enter your email address and password.");
+      return;
+    }
+
+    setLoading(true);
 
     try {
-      await login({ email: email.trim(), password });
-      navigate(destination, { replace: true });
+      await login(email.trim(), password);
+      const destination = (
+        location.state as { from?: { pathname?: string } } | null
+      )?.from?.pathname;
+
+      navigate(destination || "/dashboard", { replace: true });
     } catch (err) {
       setError(
-        err instanceof ApiError
+        err instanceof Error
           ? err.message
-          : "Login failed. Please check your details and try again."
+          : "Unable to sign in. Please check your details and try again."
       );
     } finally {
-      setIsSubmitting(false);
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <main className="auth-page">
+      <section className="auth-presentation">
+        <div>
+          <Link to="/" className="auth-presentation-brand">
+            <span className="auth-presentation-brand-icon">
+              <ShieldCheck size={24} />
+            </span>
+            <span>CyberGuard <strong>NG</strong></span>
+          </Link>
+
+          <div className="auth-presentation-content">
+            <div className="auth-presentation-mark">
+              <ShieldCheck size={38} />
+            </div>
+
+            <p className="auth-presentation-label">YOUR DIGITAL SECURITY SPACE</p>
+
+            <h2>Take control of your digital security.</h2>
+
+            <p>
+              Access practical security tools, assess potential risks and
+              strengthen your protection with CyberGuard NG.
+            </p>
+
+            <div className="auth-presentation-points">
+              <span><CheckCircle2 size={18} /> Accessible security assessment tools</span>
+              <span><CheckCircle2 size={18} /> Practical cybersecurity insights</span>
+              <span><CheckCircle2 size={18} /> One place to manage your security activity</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="auth-presentation-footer">
+          <span>CyberGuard NG</span>
+          <span>Making digital security more accessible.</span>
+        </div>
+      </section>
+
       <section className="auth-container">
+        <Link to="/" className="auth-back">
+          <ArrowLeft size={17} />
+          Back to home
+        </Link>
+
         <div className="auth-card">
-          <Link to="/" className="auth-brand">
-            <ShieldCheck size={30} />
-            <span>CyberGuard NG</span>
+          <Link to="/" className="auth-mobile-brand">
+            <ShieldCheck size={25} />
+            <span>CyberGuard <strong>NG</strong></span>
           </Link>
 
           <div className="auth-header">
+            <span className="auth-form-eyebrow">ACCOUNT ACCESS</span>
             <h1>Welcome back</h1>
-            <p>Sign in to access your CyberGuard security dashboard.</p>
+            <p>Sign in to continue to your CyberGuard NG workspace.</p>
           </div>
 
-          {successMessage && (
+          {registered && (
             <div className="auth-success" role="status">
-              {successMessage}
+              Your account has been created. You can now sign in.
             </div>
           )}
 
@@ -101,40 +149,51 @@ const Login = () => {
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
                   autoComplete="current-password"
-                  maxLength={128}
                   required
                 />
                 <button
                   type="button"
                   className="password-toggle"
-                  onClick={() => setShowPassword((value) => !value)}
+                  onClick={() => setShowPassword((current) => !current)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
-            <button
-              type="submit"
-              className="auth-submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Signing in..." : "Sign in"}
+            <button className="auth-submit" type="submit" disabled={loading}>
+              {loading ? (
+                <>
+                  <LoaderCircle size={18} className="auth-spinner" />
+                  Signing in...
+                </>
+              ) : (
+                <>
+                  Sign in
+                  <LockKeyhole size={17} />
+                </>
+              )}
             </button>
           </form>
 
-          <p className="auth-switch">
-            Don't have an account? <Link to="/register">Create account</Link>
-          </p>
+          <div className="auth-switch">
+            Don't have an account? <Link to="/register">Create an account</Link>
+          </div>
 
-          <Link to="/" className="auth-back">
-            Back to homepage
-          </Link>
+          <div className="auth-security-note">
+            <ShieldCheck size={16} />
+            Your account access is protected by CyberGuard NG.
+          </div>
+        </div>
+
+        <div className="auth-mobile-footer">
+          <Activity size={15} />
+          Making digital security more accessible.
         </div>
       </section>
     </main>
   );
-};
+}
 
 export default Login;
