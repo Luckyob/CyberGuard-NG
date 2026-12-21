@@ -1,146 +1,138 @@
-import { useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  ShieldCheck,
-} from "lucide-react";
-import { Link } from "react-router-dom";
+
+import { useState, type FormEvent } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import { ApiError } from "../lib/api";
 
 const Login = () => {
-  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login, isAuthenticated, isLoading } = useAuth();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const successMessage = (
+    location.state as { message?: string } | null
+  )?.message;
+
+  const destination = (
+    location.state as { from?: { pathname?: string } } | null
+  )?.from?.pathname || "/dashboard";
+
+  if (isLoading) {
+    return <div className="auth-loading">Checking your session...</div>;
+  }
+
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
+    setIsSubmitting(true);
 
-    if (!email.trim() || !password) {
-      setMessage("Enter your email address and password to continue.");
-      return;
+    try {
+      await login({ email: email.trim(), password });
+      navigate(destination, { replace: true });
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Login failed. Please check your details and try again."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setMessage(
-      "The login form is ready. Backend authentication will be connected in the next integration stage."
-    );
-  };
+  }
 
   return (
     <main className="auth-page">
-      <div className="auth-background-glow" />
+      <section className="auth-container">
+        <div className="auth-card">
+          <Link to="/" className="auth-brand">
+            <ShieldCheck size={30} />
+            <span>CyberGuard NG</span>
+          </Link>
 
-      <div className="auth-topbar">
-        <Link to="/" className="brand">
-          <span className="brand-icon">
-            <ShieldCheck size={23} strokeWidth={2.2} />
-          </span>
-          <span className="brand-name">
-            CyberGuard<span> NG</span>
-          </span>
-        </Link>
-
-        <Link to="/" className="auth-back-link">
-          <ArrowLeft size={15} />
-          Back to home
-        </Link>
-      </div>
-
-      <section className="auth-card">
-        <div className="auth-card-heading">
-          <div className="auth-symbol">
-            <LockKeyhole size={23} />
+          <div className="auth-header">
+            <h1>Welcome back</h1>
+            <p>Sign in to access your CyberGuard security dashboard.</p>
           </div>
 
-          <span className="auth-eyebrow">SECURE ACCESS</span>
-          <h1>Welcome back.</h1>
-          <p>
-            Sign in to access your CyberGuard NG security workspace.
-          </p>
-        </div>
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="auth-field">
-            <label htmlFor="login-email">Email address</label>
-
-            <div className="auth-input-wrapper">
-              <Mail size={17} />
-              <input
-                id="login-email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setMessage("");
-                }}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="auth-field">
-            <div className="auth-label-row">
-              <label htmlFor="login-password">Password</label>
-              <Link to="/forgot-password">Forgot password?</Link>
-            </div>
-
-            <div className="auth-input-wrapper">
-              <LockKeyhole size={17} />
-              <input
-                id="login-password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Enter your password"
-                autoComplete="current-password"
-                value={password}
-                onChange={(event) => {
-                  setPassword(event.target.value);
-                  setMessage("");
-                }}
-                required
-              />
-
-              <button
-                type="button"
-                className="password-visibility"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
-            </div>
-          </div>
-
-          {message && (
-            <div className="auth-message" role="status">
-              {message}
+          {successMessage && (
+            <div className="auth-success" role="status">
+              {successMessage}
             </div>
           )}
 
-          <button type="submit" className="button button-primary auth-submit">
-            Sign in
-            <ArrowRight size={17} />
-          </button>
-        </form>
+          {error && (
+            <div className="auth-error" role="alert">
+              {error}
+            </div>
+          )}
 
-        <div className="auth-switch">
-          <span>Don't have an account?</span>
-          <Link to="/register">Create an account</Link>
-        </div>
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="login-email">Email address</label>
+              <input
+                id="login-email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
 
-        <div className="auth-security-note">
-          <ShieldCheck size={16} />
-          <span>Your security is important to us.</span>
+            <div className="form-group">
+              <label htmlFor="login-password">Password</label>
+              <div className="password-input-wrapper">
+                <input
+                  id="login-password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  maxLength={128}
+                  required
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            Don't have an account? <Link to="/register">Create account</Link>
+          </p>
+
+          <Link to="/" className="auth-back">
+            Back to homepage
+          </Link>
         </div>
       </section>
-
-      <p className="auth-footer-text">
-        © {new Date().getFullYear()} CyberGuard NG. All rights reserved.
-      </p>
     </main>
   );
 };
