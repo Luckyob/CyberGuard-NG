@@ -23,8 +23,8 @@ export function clearAccessToken(): void {
 
 export async function registerUser(
   data: UserRegistration
-): Promise<AuthUser> {
-  return api.post<AuthUser>(
+): Promise<unknown> {
+  return api.post<unknown>(
     "/api/v1/auth/register",
     data
   );
