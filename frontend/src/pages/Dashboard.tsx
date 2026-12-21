@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -13,6 +12,10 @@ import {
   UserRound,
   RefreshCw,
   History,
+  LockKeyhole,
+  CheckCircle2,
+  Clock3,
+  LayoutDashboard,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -29,6 +32,7 @@ const Dashboard = () => {
   const [totalScans, setTotalScans] = useState(0);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
 
   const handleLogout = () => {
     logout();
@@ -69,32 +73,42 @@ const Dashboard = () => {
     void loadHistory();
 
     return () => controller.abort();
-  }, []);
+  }, [refreshKey]);
+
+  const firstName = user?.full_name?.split(" ")[0] || "there";
 
   const tools = [
     {
       title: "Phishing Detection",
-      description: "Analyse suspicious messages and identify potential phishing indicators.",
+      description: "Analyse suspicious messages and identify phishing indicators.",
       icon: MailWarning,
       path: "/tools/phishing",
+      available: false,
+      category: "MESSAGE ANALYSIS",
     },
     {
       title: "URL Security Scanner",
-      description: "Check website addresses for potentially malicious activity.",
+      description: "Inspect website addresses for potentially malicious activity.",
       icon: Globe,
       path: "/tools/url-scanner",
+      available: false,
+      category: "WEB SECURITY",
     },
     {
       title: "Password Security",
-      description: "Evaluate password strength and identify security weaknesses.",
+      description: "Evaluate password strength, entropy and security weaknesses.",
       icon: KeyRound,
       path: "/tools/password",
+      available: true,
+      category: "ACCOUNT SECURITY",
     },
     {
       title: "IP Reputation",
       description: "Check IP addresses for reported malicious activity.",
       icon: Shield,
       path: "/tools/ip-reputation",
+      available: false,
+      category: "THREAT INTELLIGENCE",
     },
   ];
 
@@ -127,22 +141,49 @@ const Dashboard = () => {
     <main className="dashboard-page">
       <aside className="dashboard-sidebar">
         <Link to="/" className="dashboard-brand">
-          <ShieldCheck size={28} />
-          <span>CyberGuard NG</span>
+          <span className="dashboard-brand-mark">
+            <ShieldCheck size={23} />
+          </span>
+          <span>
+            <strong>CyberGuard</strong>
+            <small>NG SECURITY PLATFORM</small>
+          </span>
         </Link>
 
         <div className="dashboard-nav-label">WORKSPACE</div>
 
         <nav className="dashboard-nav">
           <Link to="/dashboard" className="dashboard-nav-link active">
-            <Activity size={19} />
+            <LayoutDashboard size={19} />
             <span>Overview</span>
           </Link>
         </nav>
 
+        <div className="dashboard-sidebar-card">
+          <div className="sidebar-card-icon">
+            <LockKeyhole size={18} />
+          </div>
+          <strong>Stay protected</strong>
+          <p>Review your digital security with the CyberGuard toolkit.</p>
+          <span className="sidebar-card-status">
+            <span />
+            Platform workspace
+          </span>
+        </div>
+
         <div className="dashboard-sidebar-bottom">
+          <div className="dashboard-sidebar-user">
+            <div className="dashboard-avatar">
+              <UserRound size={18} />
+            </div>
+            <div>
+              <strong>{user?.full_name || "User"}</strong>
+              <span>{user?.role || "Member"}</span>
+            </div>
+          </div>
+
           <button onClick={handleLogout} className="dashboard-logout">
-            <LogOut size={19} />
+            <LogOut size={18} />
             <span>Sign out</span>
           </button>
         </div>
@@ -152,66 +193,151 @@ const Dashboard = () => {
         <header className="dashboard-topbar">
           <div>
             <span className="dashboard-eyebrow">SECURITY WORKSPACE</span>
-            <h1>Dashboard</h1>
+            <h1>Overview</h1>
+            <p>Monitor your security activity and access your tools.</p>
           </div>
 
-          <div className="dashboard-user">
-            <div className="dashboard-avatar">
-              <UserRound size={19} />
+          <div className="dashboard-topbar-right">
+            <div className="dashboard-system-status">
+              <span />
+              Workspace active
             </div>
-            <div>
-              <strong>{user?.full_name || "User"}</strong>
-              <span>{user?.role || "Member"}</span>
+            <div className="dashboard-user">
+              <div className="dashboard-avatar">
+                <UserRound size={18} />
+              </div>
+              <div>
+                <strong>{user?.full_name || "User"}</strong>
+                <span>{user?.role || "Member"}</span>
+              </div>
             </div>
           </div>
         </header>
 
         <section className="dashboard-welcome">
-          <div>
-            <span className="dashboard-welcome-label">CYBERGUARD NG</span>
-            <h2>Welcome back, {user?.full_name?.split(" ")[0] || "User"}.</h2>
+          <div className="dashboard-welcome-content">
+            <span className="dashboard-welcome-label">
+              YOUR SECURITY COMMAND CENTRE
+            </span>
+            <h2>Welcome back, {firstName}.</h2>
             <p>
-              Your security workspace is ready. Choose a tool to begin
-              assessing your digital security.
+              Take control of your digital security. Run assessments,
+              review your activity and keep your accounts protected.
             </p>
+            <Link to="/tools/password" className="dashboard-primary-action">
+              Explore password security
+              <ArrowUpRight size={17} />
+            </Link>
           </div>
-          <ShieldCheck size={78} strokeWidth={1.2} />
+
+          <div className="dashboard-welcome-art">
+            <div className="welcome-art-ring welcome-art-ring-one" />
+            <div className="welcome-art-ring welcome-art-ring-two" />
+            <div className="welcome-art-shield">
+              <ShieldCheck size={76} strokeWidth={1.25} />
+            </div>
+            <span className="welcome-art-dot welcome-art-dot-one" />
+            <span className="welcome-art-dot welcome-art-dot-two" />
+          </div>
+        </section>
+
+        <section className="dashboard-stats-grid">
+          <article className="dashboard-stat-card">
+            <div className="dashboard-stat-top">
+              <span>Total scans</span>
+              <span className="dashboard-stat-icon blue">
+                <Activity size={19} />
+              </span>
+            </div>
+            <strong>{historyLoading ? "—" : totalScans}</strong>
+            <small>Recorded security assessments</small>
+          </article>
+
+          <article className="dashboard-stat-card">
+            <div className="dashboard-stat-top">
+              <span>Account status</span>
+              <span className="dashboard-stat-icon green">
+                <ShieldCheck size={19} />
+              </span>
+            </div>
+            <strong>{user?.is_active ? "Active" : "Inactive"}</strong>
+            <small>
+              {user?.is_active
+                ? "Your account is enabled"
+                : "Your account is currently inactive"}
+            </small>
+          </article>
+
+          <article className="dashboard-stat-card">
+            <div className="dashboard-stat-top">
+              <span>Email verification</span>
+              <span className="dashboard-stat-icon violet">
+                <CheckCircle2 size={19} />
+              </span>
+            </div>
+            <strong>{user?.is_verified ? "Verified" : "Unverified"}</strong>
+            <small>
+              {user?.is_verified
+                ? "Email verification completed"
+                : "Email verification pending"}
+            </small>
+          </article>
         </section>
 
         <section className="dashboard-section">
           <div className="dashboard-section-heading">
             <div>
               <span className="dashboard-eyebrow">SECURITY TOOLKIT</span>
-              <h2>Your security tools</h2>
+              <h2>Explore your tools</h2>
+              <p>Choose a security assessment to get started.</p>
             </div>
+            <span className="dashboard-tool-count">04 TOOLS</span>
           </div>
 
           <div className="dashboard-tool-grid">
             {tools.map((tool) => {
               const Icon = tool.icon;
 
-              return (
+              const content = (
+                <>
+                  <div className="dashboard-tool-card-top">
+                    <div className="dashboard-tool-icon">
+                      <Icon size={22} />
+                    </div>
+                    <span className={tool.available ? "tool-state available" : "tool-state upcoming"}>
+                      {tool.available ? "AVAILABLE" : "COMING SOON"}
+                    </span>
+                  </div>
+
+                  <span className="dashboard-tool-category">
+                    {tool.category}
+                  </span>
+
+                  <div className="dashboard-tool-title">
+                    <h3>{tool.title}</h3>
+                    <ArrowUpRight size={18} />
+                  </div>
+
+                  <p>{tool.description}</p>
+                </>
+              );
+
+              return tool.available ? (
                 <Link
                   to={tool.path}
                   className="dashboard-tool-card"
                   key={tool.title}
                 >
-                  <div className="dashboard-tool-icon">
-                    <Icon size={22} />
-                  </div>
-
-                  <div className="dashboard-tool-content">
-                    <div className="dashboard-tool-title">
-                      <h3>{tool.title}</h3>
-                      <ArrowUpRight size={18} />
-                    </div>
-                    <p>{tool.description}</p>
-                    <span className="dashboard-tool-status">
-                      <span />
-                      Backend endpoint available
-                    </span>
-                  </div>
+                  {content}
                 </Link>
+              ) : (
+                <article
+                  className="dashboard-tool-card dashboard-tool-disabled"
+                  key={tool.title}
+                  aria-disabled="true"
+                >
+                  {content}
+                </article>
               );
             })}
           </div>
@@ -220,22 +346,27 @@ const Dashboard = () => {
         <section className="dashboard-history">
           <div className="dashboard-history-heading">
             <div>
-              <span className="dashboard-eyebrow">ACTIVITY</span>
-              <h2><History size={20} /> Recent scan history</h2>
-              <p>{totalScans} recorded scans</p>
+              <span className="dashboard-eyebrow">YOUR ACTIVITY</span>
+              <h2>
+                <History size={20} />
+                Recent scan history
+              </h2>
+              <p>Your latest recorded security assessments.</p>
             </div>
+
             <button
               className="dashboard-refresh"
-              onClick={() => window.location.reload()}
-              aria-label="Refresh dashboard"
+              onClick={() => setRefreshKey((current) => current + 1)}
+              disabled={historyLoading}
             >
-              <RefreshCw size={17} />
+              <RefreshCw size={16} />
               Refresh
             </button>
           </div>
 
           {historyLoading ? (
             <div className="dashboard-history-message">
+              <Clock3 size={22} />
               Loading your scan history...
             </div>
           ) : historyError ? (
@@ -246,7 +377,8 @@ const Dashboard = () => {
             <div className="dashboard-history-message">
               <ShieldCheck size={30} />
               <strong>No scans yet</strong>
-              <span>Your completed security scans will appear here.</span>
+              <span>Your completed security assessments will appear here.</span>
+              <Link to="/tools/password">Run your first assessment</Link>
             </div>
           ) : (
             <div className="dashboard-history-table-wrap">
@@ -283,7 +415,10 @@ const Dashboard = () => {
         <section className="dashboard-account">
           <div className="dashboard-account-heading">
             <UserRound size={20} />
-            <h2>Account information</h2>
+            <div>
+              <h2>Account information</h2>
+              <p>Your CyberGuard profile details.</p>
+            </div>
           </div>
 
           <div className="dashboard-account-grid">
@@ -311,7 +446,8 @@ const Dashboard = () => {
         </section>
 
         <footer className="dashboard-footer">
-          CyberGuard NG · Your digital security workspace
+          <span>CyberGuard NG</span>
+          <span>Security, made more accessible.</span>
         </footer>
       </section>
     </main>
