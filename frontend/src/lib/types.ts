@@ -18,19 +18,14 @@ export interface ApiRequestOptions {
 
 export interface ApiHealthResponse {
   status: string;
-  service?: string;
   message?: string;
 }
 
-export interface UserRegistration {
-  full_name: string;
-  email: string;
-  password: string;
-}
-
-export interface UserLogin {
-  email: string;
-  password: string;
+export interface AuthTokenResponse {
+  access_token: string;
+  token_type: string;
+  expires_in: number;
+  user: AuthUser;
 }
 
 export interface AuthUser {
@@ -42,17 +37,15 @@ export interface AuthUser {
   is_verified: boolean;
 }
 
-export interface AuthTokenResponse {
-  access_token: string;
-  token_type: string;
-  expires_in: number;
-  user: AuthUser;
+export interface UserRegistration {
+  full_name: string;
+  email: string;
+  password: string;
 }
 
-export interface AuthState {
-  user: AuthUser | null;
-  accessToken: string | null;
-  isAuthenticated: boolean;
+export interface UserLogin {
+  email: string;
+  password: string;
 }
 
 export interface ScanRecordResponse {
@@ -73,4 +66,18 @@ export interface ScanHistoryResponse {
   page: number;
   page_size: number;
   pages: number;
+}
+
+export interface PasswordAssessmentRequest {
+  password: string;
+}
+
+export interface PasswordAssessmentResponse {
+  score: number;
+  strength: string;
+  entropy_bits: number;
+  estimated_crack_resistance: string;
+  findings: string[];
+  recommendations: string[];
+  assessed_locally: boolean;
 }
