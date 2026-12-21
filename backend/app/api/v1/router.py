@@ -1,0 +1,15 @@
+
+from fastapi import APIRouter
+
+api_router = APIRouter(
+    prefix="/api/v1",
+)
+
+
+@api_router.get("/status", tags=["System"])
+async def api_status():
+    return {
+        "status": "operational",
+        "version": "v1",
+        "message": "CyberGuard NG API is operational.",
+    }
