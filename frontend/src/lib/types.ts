@@ -1,3 +1,4 @@
+
 export interface ApiErrorResponse {
   detail?: string | Array<{
     loc?: Array<string | number>;
@@ -17,17 +18,39 @@ export interface ApiRequestOptions {
 
 export interface ApiHealthResponse {
   status: string;
+  service?: string;
   message?: string;
+}
+
+export interface UserRegistration {
+  full_name: string;
+  email: string;
+  password: string;
+}
+
+export interface UserLogin {
+  email: string;
+  password: string;
+}
+
+export interface AuthUser {
+  id: number;
+  full_name: string;
+  email: string;
+  role: string;
+  is_active: boolean;
+  is_verified: boolean;
 }
 
 export interface AuthTokenResponse {
   access_token: string;
   token_type: string;
+  expires_in: number;
+  user: AuthUser;
 }
 
-export interface AuthUser {
-  id: string | number;
-  email: string;
-  full_name?: string;
-  created_at?: string;
+export interface AuthState {
+  user: AuthUser | null;
+  accessToken: string | null;
+  isAuthenticated: boolean;
 }
