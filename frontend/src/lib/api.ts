@@ -1,17 +1,23 @@
+
 import type {
   ApiErrorResponse,
   ApiRequestOptions,
 } from "./types";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8000"
+  import.meta.env.VITE_API_BASE_URL ||
+  "http://localhost:8000"
 ).replace(/\/+$/, "");
 
 export class ApiError extends Error {
   status: number;
   details: unknown;
 
-  constructor(message: string, status: number, details?: unknown) {
+  constructor(
+    message: string,
+    status: number,
+    details?: unknown
+  ) {
     super(message);
     this.name = "ApiError";
     this.status = status;
@@ -19,22 +25,8 @@ export class ApiError extends Error {
   }
 }
 
-function getErrorMessage(data: ApiErrorResponse): string {
-  if (typeof data.detail === "string") {
-    return data.detail;
-  }
-
-  if (Array.isArray(data.detail)) {
-    return data.detail
-      .map((item) => item.msg || "Invalid request")
-      .join(". ");
-  }
-
-  return data.message || "An unexpected API error occurred.";
-}
-
 export async function apiRequest<T>(
-  endpoint: string,
+  path: string,
   options: ApiRequestOptions = {}
 ): Promise<T> {
   const {
@@ -44,10 +36,6 @@ export async function apiRequest<T>(
     headers = {},
     signal,
   } = options;
-
-  const normalizedEndpoint = endpoint.startsWith("/")
-    ? endpoint
-    : `/${endpoint}`;
 
   const requestHeaders: Record<string, string> = {
     Accept: "application/json",
@@ -65,68 +53,109 @@ export async function apiRequest<T>(
   let response: Response;
 
   try {
-    response = await fetch(
-      `${API_BASE_URL}${normalizedEndpoint}`,
-      {
-        method,
-        headers: requestHeaders,
-        body: body === undefined ? undefined : JSON.stringify(body),
-        signal,
-      }
-    );
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers: requestHeaders,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    });
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       throw error;
     }
 
     throw new ApiError(
-      "Unable to reach the CyberGuard NG server. Check your connection and try again.",
+      "Unable to reach CyberGuard NG. Check your connection and try again.",
       0
     );
   }
 
-  if (!response.ok) {
-    let errorData: ApiErrorResponse = {};
+  const contentType = response.headers.get("content-type") || "";
+  const responseData = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
 
-    try {
-      errorData = await response.json() as ApiErrorResponse;
-    } catch {
-      errorData = {};
+  if (!response.ok) {
+    const errorData = responseData as ApiErrorResponse;
+
+    let message = "An unexpected API error occurred.";
+
+    if (typeof errorData?.detail === "string") {
+      message = errorData.detail;
+    } else if (Array.isArray(errorData?.detail)) {
+      message = errorData.detail
+        .map((item) => item.msg)
+        .filter(Boolean)
+        .join(". ");
+    } else if (errorData?.message) {
+      message = errorData.message;
+    } else if (typeof responseData === "string" && responseData) {
+      message = responseData;
     }
 
     throw new ApiError(
-      getErrorMessage(errorData),
+      message,
       response.status,
-      errorData
+      responseData
     );
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  const contentType = response.headers.get("content-type");
-
-  if (contentType?.includes("application/json")) {
-    return await response.json() as T;
-  }
-
-  return undefined as T;
+  return responseData as T;
 }
 
 export const api = {
-  get: <T>(endpoint: string, token?: string) =>
-    apiRequest<T>(endpoint, { method: "GET", token }),
+  get<T>(path: string, options: Omit<ApiRequestOptions, "method" | "body"> = {}) {
+    return apiRequest<T>(path, {
+      ...options,
+      method: "GET",
+    });
+  },
 
-  post: <T>(endpoint: string, body?: unknown, token?: string) =>
-    apiRequest<T>(endpoint, { method: "POST", body, token }),
+  post<T>(
+    path: string,
+    body?: unknown,
+    options: Omit<ApiRequestOptions, "method" | "body"> = {}
+  ) {
+    return apiRequest<T>(path, {
+      ...options,
+      method: "POST",
+      body,
+    });
+  },
 
-  put: <T>(endpoint: string, body?: unknown, token?: string) =>
-    apiRequest<T>(endpoint, { method: "PUT", body, token }),
+  put<T>(
+    path: string,
+    body?: unknown,
+    options: Omit<ApiRequestOptions, "method" | "body"> = {}
+  ) {
+    return apiRequest<T>(path, {
+      ...options,
+      method: "PUT",
+      body,
+    });
+  },
 
-  patch: <T>(endpoint: string, body?: unknown, token?: string) =>
-    apiRequest<T>(endpoint, { method: "PATCH", body, token }),
+  patch<T>(
+    path: string,
+    body?: unknown,
+    options: Omit<ApiRequestOptions, "method" | "body"> = {}
+  ) {
+    return apiRequest<T>(path, {
+      ...options,
+      method: "PATCH",
+      body,
+    });
+  },
 
-  delete: <T>(endpoint: string, token?: string) =>
-    apiRequest<T>(endpoint, { method: "DELETE", token }),
+  delete<T>(
+    path: string,
+    options: Omit<ApiRequestOptions, "method" | "body"> = {}
+  ) {
+    return apiRequest<T>(path, {
+      ...options,
+      method: "DELETE",
+    });
+  },
 };
+
+export { API_BASE_URL };
