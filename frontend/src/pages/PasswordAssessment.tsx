@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowLeft,
   Eye,
@@ -23,7 +23,7 @@ function PasswordAssessment() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<PasswordAssessmentResponse | null>(null);
 
-  const handleAssessment = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleAssessment = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
     setResult(null);
@@ -77,7 +77,9 @@ function PasswordAssessment() {
           <div className="password-tool-icon">
             <LockKeyhole size={25} />
           </div>
-          <p className="password-tool-eyebrow">CYBERGUARD NG SECURITY TOOL</p>
+          <p className="password-tool-eyebrow">
+            CYBERGUARD NG SECURITY TOOL
+          </p>
           <h1>Password Security Assessment</h1>
           <p>
             Evaluate password strength, estimate resistance to cracking,
@@ -107,6 +109,7 @@ function PasswordAssessment() {
                 spellCheck={false}
                 required
               />
+
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
@@ -153,9 +156,12 @@ function PasswordAssessment() {
           <section className="password-results" aria-live="polite">
             <div className="password-results-heading">
               <div>
-                <p className="password-tool-eyebrow">ASSESSMENT RESULTS</p>
+                <p className="password-tool-eyebrow">
+                  ASSESSMENT RESULTS
+                </p>
                 <h2>Your password assessment</h2>
               </div>
+
               <span className={`password-strength-badge ${getScoreColor()}`}>
                 {result.strength}
               </span>
@@ -166,11 +172,13 @@ function PasswordAssessment() {
                 <strong>{result.score}</strong>
                 <span>/ 100</span>
               </div>
+
               <div className="password-score-details">
                 <h3>Security score</h3>
                 <p>
                   The score reflects the assessment returned by CyberGuard NG.
                 </p>
+
                 <div className="password-score-track">
                   <div
                     className={`password-score-fill ${getScoreColor()}`}
@@ -185,14 +193,18 @@ function PasswordAssessment() {
                 <span>Entropy</span>
                 <strong>{result.entropy_bits.toFixed(2)} bits</strong>
               </article>
+
               <article>
                 <span>Estimated crack resistance</span>
                 <strong>{result.estimated_crack_resistance}</strong>
               </article>
+
               <article>
                 <span>Assessment method</span>
                 <strong>
-                  {result.assessed_locally ? "Local assessment" : "Server assessment"}
+                  {result.assessed_locally
+                    ? "Local assessment"
+                    : "Server assessment"}
                 </strong>
               </article>
             </div>
@@ -202,6 +214,7 @@ function PasswordAssessment() {
                 <ShieldAlert size={19} />
                 Findings
               </h3>
+
               {result.findings.length ? (
                 <ul>
                   {result.findings.map((finding, index) => (
@@ -221,6 +234,7 @@ function PasswordAssessment() {
                 <Lightbulb size={19} />
                 Recommendations
               </h3>
+
               {result.recommendations.length ? (
                 <ul>
                   {result.recommendations.map((recommendation, index) => (
