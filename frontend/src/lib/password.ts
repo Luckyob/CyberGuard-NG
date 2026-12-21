@@ -15,6 +15,6 @@ export async function assessPassword(
   return api.post<PasswordAssessmentResponse>(
     "/api/v1/password/assess",
     { password },
-    token
+    { token }
   );
 }
