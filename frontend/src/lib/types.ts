@@ -54,3 +54,23 @@ export interface AuthState {
   accessToken: string | null;
   isAuthenticated: boolean;
 }
+
+export interface ScanRecordResponse {
+  id: number;
+  scan_type: string;
+  target: string;
+  status: string;
+  risk_level: string | null;
+  summary: string | null;
+  result: Record<string, unknown> | unknown[] | null;
+  created_at: string;
+  completed_at: string | null;
+}
+
+export interface ScanHistoryResponse {
+  items: ScanRecordResponse[];
+  total: number;
+  page: number;
+  page_size: number;
+  pages: number;
+}
