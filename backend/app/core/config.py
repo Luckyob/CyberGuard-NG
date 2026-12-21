@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
 
+    VIRUSTOTAL_API_KEY: str | None = None
+
     CORS_ORIGINS: list[str] = ["http://localhost:5500"]
 
     model_config = SettingsConfigDict(
