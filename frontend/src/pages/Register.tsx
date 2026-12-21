@@ -1,229 +1,188 @@
-import { useState } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react";
-import { Link } from "react-router-dom";
+
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { registerUser } from "../lib/auth";
+import { ApiError } from "../lib/api";
 
 const Register = () => {
-  const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [acceptedTerms, setAcceptedTerms] = useState(false);
-  const [message, setMessage] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const passwordChecks = [
-    {
-      label: "At least 8 characters",
-      valid: password.length >= 8,
-    },
-    {
-      label: "Contains an uppercase letter",
-      valid: /[A-Z]/.test(password),
-    },
-    {
-      label: "Contains a number",
-      valid: /\d/.test(password),
-    },
-    {
-      label: "Contains a special character",
-      valid: /[^A-Za-z0-9]/.test(password),
-    },
-  ];
-
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError("");
 
-    if (!fullName.trim() || !email.trim() || !password) {
-      setMessage("Complete all required fields before continuing.");
+    if (fullName.trim().length < 2) {
+      setError("Your full name must contain at least 2 characters.");
       return;
     }
 
-    if (passwordChecks.some((check) => !check.valid)) {
-      setMessage("Your password does not meet all the requirements.");
+    if (password.length < 12 || password.length > 128) {
+      setError("Your password must contain between 12 and 128 characters.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("Your passwords do not match.");
       return;
     }
 
     if (!acceptedTerms) {
-      setMessage("Please accept the terms before creating your account.");
+      setError("Please accept the terms before creating your account.");
       return;
     }
 
-    setMessage(
-      "Your registration form is ready. Backend account creation will be connected in the next integration stage."
-    );
-  };
+    setIsSubmitting(true);
+
+    try {
+      await registerUser({
+        full_name: fullName.trim(),
+        email: email.trim(),
+        password,
+      });
+
+      navigate("/login", {
+        replace: true,
+        state: {
+          message: "Your account has been created. You can now sign in.",
+        },
+      });
+    } catch (err) {
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : "Registration failed. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   return (
-    <main className="auth-page register-page">
-      <div className="auth-background-glow" />
+    <main className="auth-page">
+      <section className="auth-container">
+        <div className="auth-card">
+          <Link to="/" className="auth-brand">
+            <ShieldCheck size={30} />
+            <span>CyberGuard NG</span>
+          </Link>
 
-      <div className="auth-topbar">
-        <Link to="/" className="brand">
-          <span className="brand-icon">
-            <ShieldCheck size={23} strokeWidth={2.2} />
-          </span>
-          <span className="brand-name">
-            CyberGuard<span> NG</span>
-          </span>
-        </Link>
-
-        <Link to="/" className="auth-back-link">
-          <ArrowLeft size={15} />
-          Back to home
-        </Link>
-      </div>
-
-      <section className="auth-card register-card">
-        <div className="auth-card-heading">
-          <div className="auth-symbol">
-            <ShieldCheck size={23} />
+          <div className="auth-header">
+            <h1>Create your account</h1>
+            <p>Start taking control of your digital security.</p>
           </div>
 
-          <span className="auth-eyebrow">GET STARTED</span>
-          <h1>Create your account.</h1>
-          <p>
-            Set up your account and take a more informed approach to
-            protecting your digital life.
-          </p>
-        </div>
-
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <div className="auth-field">
-            <label htmlFor="register-name">Full name</label>
-
-            <div className="auth-input-wrapper">
-              <UserRound size={17} />
-              <input
-                id="register-name"
-                type="text"
-                placeholder="Enter your full name"
-                autoComplete="name"
-                value={fullName}
-                onChange={(event) => {
-                  setFullName(event.target.value);
-                  setMessage("");
-                }}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="auth-field">
-            <label htmlFor="register-email">Email address</label>
-
-            <div className="auth-input-wrapper">
-              <Mail size={17} />
-              <input
-                id="register-email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
-                value={email}
-                onChange={(event) => {
-                  setEmail(event.target.value);
-                  setMessage("");
-                }}
-                required
-              />
-            </div>
-          </div>
-
-          <div className="auth-field">
-            <label htmlFor="register-password">Create password</label>
-
-            <div className="auth-input-wrapper">
-              <LockKeyhole size={17} />
-              <input
-                id="register-password"
-                type={showPassword ? "text" : "password"}
-                placeholder="Create a strong password"
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => {
-                  setPassword(event.target.value);
-                  setMessage("");
-                }}
-                required
-              />
-
-              <button
-                type="button"
-                className="password-visibility"
-                onClick={() => setShowPassword(!showPassword)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-              </button>
-            </div>
-
-            <div className="password-requirements">
-              <span className="requirements-title">
-                Password requirements
-              </span>
-
-              <div className="requirements-grid">
-                {passwordChecks.map((check) => (
-                  <div
-                    className={`requirement-item ${check.valid ? "valid" : ""}`}
-                    key={check.label}
-                  >
-                    <Check size={13} />
-                    <span>{check.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <label className="auth-terms">
-            <input
-              type="checkbox"
-              checked={acceptedTerms}
-              onChange={(event) => {
-                setAcceptedTerms(event.target.checked);
-                setMessage("");
-              }}
-            />
-            <span>
-              I agree to the platform's terms and privacy policy.
-            </span>
-          </label>
-
-          {message && (
-            <div className="auth-message" role="status">
-              {message}
+          {error && (
+            <div className="auth-error" role="alert">
+              {error}
             </div>
           )}
 
-          <button type="submit" className="button button-primary auth-submit">
-            Create account
-            <ArrowRight size={17} />
-          </button>
-        </form>
+          <form className="auth-form" onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="register-name">Full name</label>
+              <input
+                id="register-name"
+                type="text"
+                value={fullName}
+                onChange={(event) => setFullName(event.target.value)}
+                placeholder="Enter your full name"
+                autoComplete="name"
+                minLength={2}
+                maxLength={150}
+                required
+              />
+            </div>
 
-        <div className="auth-switch">
-          <span>Already have an account?</span>
-          <Link to="/login">Sign in</Link>
-        </div>
+            <div className="form-group">
+              <label htmlFor="register-email">Email address</label>
+              <input
+                id="register-email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
 
-        <div className="auth-security-note">
-          <ShieldCheck size={16} />
-          <span>Your security is important to us.</span>
+            <div className="form-group">
+              <label htmlFor="register-password">Password</label>
+              <div className="password-input-wrapper">
+                <input
+                  id="register-password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Create a secure password"
+                  autoComplete="new-password"
+                  minLength={12}
+                  maxLength={128}
+                  required
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() => setShowPassword((value) => !value)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+              <small>Use between 12 and 128 characters.</small>
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="confirm-password">Confirm password</label>
+              <input
+                id="confirm-password"
+                type="password"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                placeholder="Re-enter your password"
+                autoComplete="new-password"
+                maxLength={128}
+                required
+              />
+            </div>
+
+            <label className="terms-label">
+              <input
+                type="checkbox"
+                checked={acceptedTerms}
+                onChange={(event) => setAcceptedTerms(event.target.checked)}
+              />
+              <span>I agree to the terms and privacy policy.</span>
+            </label>
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Creating account..." : "Create account"}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            Already registered? <Link to="/login">Sign in</Link>
+          </p>
+
+          <Link to="/" className="auth-back">
+            Back to homepage
+          </Link>
         </div>
       </section>
-
-      <p className="auth-footer-text">
-        © {new Date().getFullYear()} CyberGuard NG. All rights reserved.
-      </p>
     </main>
   );
 };
