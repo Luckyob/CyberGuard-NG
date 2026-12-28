@@ -1,3 +1,4 @@
+
 from functools import lru_cache
 
 from pydantic import Field
@@ -19,7 +20,11 @@ class Settings(BaseSettings):
     VIRUSTOTAL_API_KEY: str | None = None
     ABUSEIPDB_API_KEY: str | None = None
 
-    CORS_ORIGINS: list[str] = ["http://localhost:5500"]
+    CORS_ORIGINS: list[str] = [
+        "http://localhost:5500",
+        "http://localhost:5173",
+        "https://cyberguard-ng-frontend.onrender.com",
+    ]
 
     model_config = SettingsConfigDict(
         env_file=".env",
