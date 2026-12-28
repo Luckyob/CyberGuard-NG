@@ -1,8 +1,8 @@
 
 .education-section {
   padding: 115px 0 100px;
-  background: #080d18;
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
+  background: #eef2ed;
+  border-top: 1px solid #e3e9e1;
 }
 
 .education-container {
@@ -16,7 +16,7 @@
 
 .education-copy h2 {
   margin-top: 20px;
-  color: #f0f4fc;
+  color: #263238;
   font-family: "Manrope", sans-serif;
   font-size: clamp(34px, 4vw, 47px);
   line-height: 1.2;
@@ -24,13 +24,13 @@
 }
 
 .education-copy h2 span {
-  color: #6599ff;
+  color: #39877b;
 }
 
 .education-description {
   max-width: 510px;
   margin-top: 20px;
-  color: #91a0b5;
+  color: #748079;
   font-size: 13px;
   line-height: 1.95;
 }
@@ -54,9 +54,9 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: #79a9ff;
-  background: rgba(57, 120, 246, 0.12);
-  border: 1px solid rgba(57, 120, 246, 0.12);
+  color: #39877b;
+  background: #e0eee8;
+  border: 1px solid #d2e5dc;
   border-radius: 11px;
 }
 
@@ -66,13 +66,13 @@
 }
 
 .education-benefits strong {
-  color: #e7eef9;
+  color: #34423d;
   font-size: 12px;
 }
 
 .education-benefits small {
   margin-top: 5px;
-  color: #8595ab;
+  color: #78847d;
   font-size: 10px;
 }
 
@@ -87,12 +87,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(
-      circle,
-      rgba(37, 99, 235, 0.13),
-      transparent 68%
-    );
+  background: radial-gradient(
+    circle,
+    rgba(57, 135, 123, 0.13),
+    transparent 68%
+  );
 }
 
 .learning-window {
@@ -100,14 +99,10 @@
   position: relative;
   z-index: 2;
   padding: 23px;
-  background: linear-gradient(
-    145deg,
-    #152238,
-    #0e1727
-  );
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: linear-gradient(145deg, #ffffff, #f7f9f6);
+  border: 1px solid #e1e8e0;
   border-radius: 16px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 25px 65px rgba(38, 50, 56, 0.12);
 }
 
 .learning-window-header {
@@ -115,7 +110,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 19px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  border-bottom: 1px solid #e9ede7;
 }
 
 .learning-brand {
@@ -129,20 +124,20 @@
   height: 31px;
   display: grid;
   place-items: center;
-  color: #8db3ff;
-  background: rgba(57, 120, 246, 0.16);
+  color: #39877b;
+  background: #e8f2ed;
   border-radius: 9px;
 }
 
 .learning-brand strong {
-  color: #e9effa;
+  color: #34423d;
   font-size: 11px;
 }
 
 .learning-status {
   padding: 6px 9px;
-  color: #7da7ff;
-  background: rgba(57, 120, 246, 0.12);
+  color: #39877b;
+  background: #e9f3ee;
   border-radius: 5px;
   font-size: 8px;
   font-weight: 700;
@@ -162,8 +157,8 @@
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  color: #8db3ff;
-  background: rgba(57, 120, 246, 0.15);
+  color: #39877b;
+  background: #e8f2ed;
   border-radius: 10px;
 }
 
@@ -172,13 +167,13 @@
 }
 
 .learning-message strong {
-  color: #dce8fa;
+  color: #34423d;
   font-size: 11px;
 }
 
 .learning-message p {
   margin-top: 8px;
-  color: #9aabc1;
+  color: #748079;
   font-size: 11px;
   line-height: 1.8;
 }
@@ -189,15 +184,15 @@
   justify-content: space-between;
   padding: 14px;
   margin-bottom: 12px;
-  color: #c7d8f6;
-  background: rgba(57, 120, 246, 0.09);
-  border: 1px solid rgba(57, 120, 246, 0.19);
+  color: #34423d;
+  background: #edf5f0;
+  border: 1px solid #dceae1;
   border-radius: 9px;
   font-size: 11px;
 }
 
 .question-arrow {
-  color: #7ca8ff;
+  color: #39877b;
 }
 
 .learning-input-preview {
@@ -207,17 +202,17 @@
   justify-content: space-between;
   gap: 10px;
   padding: 0 13px;
-  background: #0a1220;
-  border: 1px solid rgba(148, 163, 184, 0.13);
+  background: #f7f9f6;
+  border: 1px solid #e4eae3;
   border-radius: 8px;
-  color: #71829a;
+  color: #89948d;
   font-size: 10px;
 }
 
 .learning-input-actions {
   display: flex;
   gap: 12px;
-  color: #83aaff;
+  color: #39877b;
 }
 
 .learning-note {
@@ -225,12 +220,12 @@
   align-items: center;
   gap: 7px;
   margin-top: 17px;
-  color: #8d9db3;
+  color: #7c8981;
   font-size: 9px;
 }
 
 .learning-note span {
-  color: #3bd0a0;
+  color: #43866b;
 }
 
 .education-floating-card {
@@ -242,14 +237,14 @@
   align-items: center;
   gap: 11px;
   padding: 13px 15px;
-  background: #192942;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  background: #ffffff;
+  border: 1px solid #e1e8e0;
   border-radius: 10px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 30px rgba(38, 50, 56, 0.1);
 }
 
 .education-floating-card > span {
-  color: #7da7ff;
+  color: #39877b;
 }
 
 .education-floating-card strong,
@@ -258,13 +253,13 @@
 }
 
 .education-floating-card strong {
-  color: #e7eef9;
+  color: #34423d;
   font-size: 10px;
 }
 
 .education-floating-card small {
   margin-top: 4px;
-  color: #91a0b5;
+  color: #7c8981;
   font-size: 9px;
 }
 
@@ -278,7 +273,7 @@
 }
 
 .learning-paths-heading span {
-  color: #6799ff;
+  color: #39877b;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -286,7 +281,7 @@
 
 .learning-paths-heading p {
   margin-top: 9px;
-  color: #91a0b5;
+  color: #748079;
   font-size: 12px;
 }
 
@@ -298,15 +293,17 @@
 
 .learning-path-card {
   padding: 23px;
-  background: #101a2a;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: #ffffff;
+  border: 1px solid #e1e8e0;
   border-radius: 12px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 16px rgba(38, 50, 56, 0.035);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .learning-path-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(57, 120, 246, 0.35);
+  border-color: #b8d3ca;
+  box-shadow: 0 10px 24px rgba(38, 50, 56, 0.07);
 }
 
 .learning-path-icon {
@@ -314,15 +311,15 @@
   height: 42px;
   display: grid;
   place-items: center;
-  color: #7da7ff;
-  background: rgba(57, 120, 246, 0.12);
+  color: #39877b;
+  background: #e9f3ee;
   border-radius: 10px;
 }
 
 .learning-level {
   display: block;
   margin-top: 19px;
-  color: #6f9fff;
+  color: #39877b;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -330,7 +327,7 @@
 
 .learning-path-card h3 {
   margin-top: 9px;
-  color: #e8effb;
+  color: #34423d;
   font-family: "Manrope", sans-serif;
   font-size: 14px;
 }
@@ -338,7 +335,7 @@
 .learning-path-card p {
   min-height: 62px;
   margin-top: 11px;
-  color: #8d9db2;
+  color: #78847d;
   font-size: 10px;
   line-height: 1.8;
 }
@@ -348,9 +345,14 @@
   align-items: center;
   gap: 8px;
   margin-top: 17px;
-  color: #80aaff;
+  color: #39877b;
   font-size: 10px;
   font-weight: 700;
+  text-decoration: none;
+}
+
+.learning-path-card a:hover {
+  color: #286d63;
 }
 
 @media (max-width: 900px) {
