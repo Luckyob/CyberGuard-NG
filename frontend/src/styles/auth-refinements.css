@@ -1,9 +1,8 @@
-
 .auth-presentation-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: #f8fafc;
+  color: #f8faf7;
   font-family: "Manrope", sans-serif;
   font-size: 19px;
   font-weight: 800;
@@ -12,7 +11,7 @@
 
 .auth-presentation-brand strong,
 .auth-mobile-brand strong {
-  color: #8dbbff;
+  color: #83b8a8;
 }
 
 .auth-presentation-brand-icon {
@@ -21,10 +20,10 @@
   height: 42px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(191, 219, 254, 0.3);
+  border: 1px solid rgba(166, 210, 193, 0.3);
   border-radius: 12px;
-  background: rgba(191, 219, 254, 0.12);
-  color: #bfdbfe;
+  background: rgba(166, 210, 193, 0.12);
+  color: #a6d2c1;
 }
 
 .auth-presentation-content {
@@ -33,7 +32,7 @@
 
 .auth-presentation-label {
   margin-bottom: 15px;
-  color: #9fc5fa !important;
+  color: #a6d2c1 !important;
   font-size: 11px !important;
   font-weight: 800;
   letter-spacing: 1.8px;
@@ -45,7 +44,7 @@
 
 .auth-presentation-points svg {
   flex-shrink: 0;
-  color: #9bc4ff;
+  color: #a6d2c1;
 }
 
 .auth-presentation-footer {
@@ -55,14 +54,14 @@
   gap: 12px;
   padding-top: 22px;
   border-top: 1px solid rgba(203, 213, 225, 0.18);
-  color: #b7c8de;
+  color: #c6d4cc;
   font-size: 11px;
 }
 
 .auth-form-eyebrow {
   display: block;
   margin-bottom: 12px;
-  color: #8dbbff;
+  color: #39877b;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -73,7 +72,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 30px;
-  color: #f8fafc;
+  color: #26332f;
   font-family: "Manrope", sans-serif;
   font-size: 18px;
   font-weight: 800;
@@ -81,7 +80,7 @@
 }
 
 .auth-mobile-brand svg {
-  color: #8dbbff;
+  color: #39877b;
 }
 
 .auth-field-icon {
@@ -90,20 +89,20 @@
   gap: 10px;
   min-height: 52px;
   padding: 0 13px;
-  border: 1px solid #40516b;
+  border: 1px solid #dce5dc;
   border-radius: 10px;
-  background: #111c2d;
+  background: #f8faf7;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .auth-field-icon:focus-within {
-  border-color: #6b9ff5;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.13);
+  border-color: #39877b;
+  box-shadow: 0 0 0 3px rgba(57, 135, 123, 0.12);
 }
 
 .auth-field-icon > svg {
   flex-shrink: 0;
-  color: #8fa5c2;
+  color: #829087;
 }
 
 .auth-field-icon input {
@@ -113,7 +112,7 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #f8fafc;
+  color: #263238;
   font: inherit;
   font-size: 14px;
 }
@@ -123,13 +122,13 @@
 }
 
 .auth-field-icon input::placeholder {
-  color: #8291a7;
+  color: #98a39b;
 }
 
 .auth-field-hint {
   display: block;
   margin-top: 7px;
-  color: #96a8c0;
+  color: #829087;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -138,7 +137,7 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #a9b7ca;
+  color: #748079;
   font-size: 12px;
   line-height: 1.6;
   cursor: pointer;
@@ -149,7 +148,7 @@
   height: 16px;
   flex-shrink: 0;
   margin: 2px 0 0;
-  accent-color: #3979db;
+  accent-color: #39877b;
 }
 
 .auth-security-note {
@@ -158,7 +157,7 @@
   justify-content: center;
   gap: 8px;
   margin-top: 24px;
-  color: #8fa5c2;
+  color: #829087;
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
@@ -166,7 +165,7 @@
 
 .auth-security-note svg {
   flex-shrink: 0;
-  color: #79b9a6;
+  color: #39877b;
 }
 
 .auth-spinner {
@@ -185,7 +184,7 @@
   justify-content: center;
   gap: 8px;
   margin-top: 24px;
-  color: #9aabc1;
+  color: #829087;
   font-size: 11px;
 }
 
