@@ -2,8 +2,8 @@
 .features-section {
   position: relative;
   padding: 110px 0 120px;
-  background: #0a111e;
-  border-top: 1px solid rgba(148, 163, 184, 0.08);
+  background: #f4f5f1;
+  border-top: 1px solid #e7eae4;
 }
 
 .section-container {
@@ -21,7 +21,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 19px;
-  color: #6799ff;
+  color: #39877b;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.7px;
@@ -30,11 +30,11 @@
 .section-eyebrow span {
   width: 22px;
   height: 2px;
-  background: #3978f6;
+  background: #39877b;
 }
 
 .section-heading h2 {
-  color: #f0f4fc;
+  color: #263238;
   font-family: "Manrope", sans-serif;
   font-size: clamp(34px, 4.2vw, 49px);
   font-weight: 800;
@@ -43,13 +43,13 @@
 }
 
 .section-heading h2 span {
-  color: #6599ff;
+  color: #39877b;
 }
 
 .section-heading p {
   max-width: 570px;
   margin-top: 19px;
-  color: #91a0b5;
+  color: #748079;
   font-size: 14px;
   line-height: 1.9;
 }
@@ -66,27 +66,20 @@
   flex-direction: column;
   padding: 25px;
   position: relative;
-  background: linear-gradient(
-    145deg,
-    rgba(19, 31, 49, 0.88),
-    rgba(13, 22, 36, 0.95)
-  );
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: #ffffff;
+  border: 1px solid #e4e9e2;
   border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(38, 50, 56, 0.035);
   transition:
     border-color 0.25s ease,
     transform 0.25s ease,
-    background 0.25s ease;
+    box-shadow 0.25s ease;
 }
 
 .feature-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(74, 132, 246, 0.38);
-  background: linear-gradient(
-    145deg,
-    rgba(22, 38, 63, 0.95),
-    rgba(13, 22, 36, 0.98)
-  );
+  border-color: #b8d3ca;
+  box-shadow: 0 13px 30px rgba(38, 50, 56, 0.075);
 }
 
 .feature-card-top {
@@ -105,44 +98,44 @@
 }
 
 .feature-icon.blue {
-  color: #75a5ff;
-  background: rgba(57, 120, 246, 0.13);
+  color: #39877b;
+  background: #e9f3ef;
 }
 
 .feature-icon.purple {
-  color: #b49aff;
-  background: rgba(139, 92, 246, 0.13);
+  color: #7b719e;
+  background: #f0edf6;
 }
 
 .feature-icon.green {
-  color: #50d7aa;
-  background: rgba(32, 201, 151, 0.12);
+  color: #43866b;
+  background: #eaf3ec;
 }
 
 .feature-icon.orange {
-  color: #ffb36b;
-  background: rgba(249, 115, 22, 0.12);
+  color: #ad7940;
+  background: #f8f0e5;
 }
 
 .feature-icon.cyan {
-  color: #60d5e9;
-  background: rgba(6, 182, 212, 0.12);
+  color: #438b91;
+  background: #e9f3f3;
 }
 
 .feature-icon.pink {
-  color: #f28ab5;
-  background: rgba(236, 72, 153, 0.12);
+  color: #a66d82;
+  background: #f6edf1;
 }
 
 .feature-number {
-  color: #50617b;
+  color: #a0aaa3;
   font-family: "Manrope", sans-serif;
   font-size: 12px;
   font-weight: 700;
 }
 
 .feature-label {
-  color: #6f9fff;
+  color: #39877b;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -151,7 +144,7 @@
 
 .feature-content h3 {
   margin-top: 9px;
-  color: #e8eef9;
+  color: #263238;
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   font-weight: 700;
@@ -159,7 +152,7 @@
 
 .feature-content p {
   margin-top: 12px;
-  color: #8999af;
+  color: #77827c;
   font-size: 11px;
   line-height: 1.85;
 }
@@ -171,14 +164,16 @@
   width: fit-content;
   margin-top: auto;
   padding-top: 24px;
-  color: #82aaff;
+  color: #39877b;
   font-size: 11px;
   font-weight: 700;
+  text-decoration: none;
   transition: gap 0.2s ease;
 }
 
 .feature-link:hover {
   gap: 12px;
+  color: #286d63;
 }
 
 @media (max-width: 900px) {
