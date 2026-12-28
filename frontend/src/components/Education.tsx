@@ -9,6 +9,7 @@ import {
   Mic,
   ShieldCheck,
   Sparkles,
+  Volume2,
 } from "lucide-react";
 
 const learningPaths = [
@@ -74,7 +75,7 @@ const Education = () => {
               </span>
               <div>
                 <strong>Voice-based interaction</strong>
-                <small>Learn through spoken questions and responses.</small>
+                <small>Ask questions and learn through spoken responses.</small>
               </div>
             </div>
 
@@ -131,8 +132,12 @@ const Education = () => {
             <div className="learning-input-preview">
               <span>Ask a cybersecurity question...</span>
               <div className="learning-input-actions">
-                <AudioLines size={17} />
-                <Mic size={17} />
+                <span title="Listen to responses">
+                  <Volume2 size={17} />
+                </span>
+                <span title="Ask using your voice">
+                  <Mic size={18} />
+                </span>
               </div>
             </div>
 
