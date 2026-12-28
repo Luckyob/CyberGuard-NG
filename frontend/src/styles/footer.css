@@ -1,8 +1,9 @@
+
 .site-footer {
   position: relative;
   padding: 75px 0 0;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
-  background: #070c15;
+  border-top: 1px solid #293832;
+  background: #26332f;
 }
 
 .footer-container {
@@ -23,12 +24,13 @@
 
 .footer-brand {
   display: inline-flex;
+  text-decoration: none;
 }
 
 .footer-description {
   max-width: 300px;
   margin-top: 22px;
-  color: #8493a9;
+  color: #b5c0b9;
   font-size: 13px;
   line-height: 1.9;
 }
@@ -44,10 +46,10 @@
   width: 37px;
   height: 37px;
   place-items: center;
-  color: #9aabc1;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  color: #c2cdc5;
+  border: 1px solid rgba(220, 233, 224, 0.18);
   border-radius: 10px;
-  background: rgba(148, 163, 184, 0.04);
+  background: rgba(255, 255, 255, 0.045);
   transition:
     color 0.2s ease,
     border-color 0.2s ease,
@@ -55,9 +57,9 @@
 }
 
 .footer-socials a:hover {
-  color: #fff;
-  border-color: rgba(57, 120, 246, 0.5);
-  background: rgba(57, 120, 246, 0.13);
+  color: #ffffff;
+  border-color: #65a99a;
+  background: rgba(57, 135, 123, 0.2);
 }
 
 .footer-links-column {
@@ -69,7 +71,7 @@
 
 .footer-links-column h3 {
   margin-bottom: 7px;
-  color: #edf2fb;
+  color: #ffffff;
   font-family: "Manrope", sans-serif;
   font-size: 13px;
   font-weight: 800;
@@ -79,13 +81,14 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #8493a9;
+  color: #b5c0b9;
   font-size: 12px;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .footer-links-column a:hover {
-  color: #8bb0ff;
+  color: #8bc8b8;
 }
 
 .footer-bottom {
@@ -94,11 +97,11 @@
   justify-content: space-between;
   gap: 20px;
   min-height: 75px;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: 1px solid rgba(220, 233, 224, 0.14);
 }
 
 .footer-bottom p {
-  color: #64748b;
+  color: #a2afa7;
   font-size: 11px;
   line-height: 1.7;
 }
