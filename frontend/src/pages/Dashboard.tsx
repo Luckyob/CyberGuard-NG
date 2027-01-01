@@ -16,6 +16,10 @@ import {
   CheckCircle2,
   Clock3,
   LayoutDashboard,
+  Menu,
+  X,
+  UserCircle,
+  ChevronRight,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -33,10 +37,19 @@ const Dashboard = () => {
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("overview");
 
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
+  };
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
+  const navigateToSection = (section: string) => {
+    setActiveSection(section);
+    closeMobileMenu();
   };
 
   useEffect(() => {
@@ -80,7 +93,8 @@ const Dashboard = () => {
   const tools = [
     {
       title: "Phishing Detection",
-      description: "Analyse suspicious messages and identify phishing indicators.",
+      description:
+        "Analyse suspicious messages and identify phishing indicators.",
       icon: MailWarning,
       path: "/tools/phishing",
       available: false,
@@ -88,7 +102,8 @@ const Dashboard = () => {
     },
     {
       title: "URL Security Scanner",
-      description: "Inspect website addresses for potentially malicious activity.",
+      description:
+        "Inspect website addresses for potentially malicious activity.",
       icon: Globe,
       path: "/tools/url-scanner",
       available: false,
@@ -96,7 +111,8 @@ const Dashboard = () => {
     },
     {
       title: "Password Security",
-      description: "Evaluate password strength, entropy and security weaknesses.",
+      description:
+        "Evaluate password strength, entropy and security weaknesses.",
       icon: KeyRound,
       path: "/tools/password",
       available: true,
@@ -104,7 +120,8 @@ const Dashboard = () => {
     },
     {
       title: "IP Reputation",
-      description: "Check IP addresses for reported malicious activity.",
+      description:
+        "Check IP addresses for reported malicious activity.",
       icon: Shield,
       path: "/tools/ip-reputation",
       available: false,
@@ -126,7 +143,9 @@ const Dashboard = () => {
   const getStatusClass = (status: string) => {
     const normalized = status.toLowerCase();
 
-    if (["completed", "success", "successful"].includes(normalized)) {
+    if (
+      ["completed", "success", "successful"].includes(normalized)
+    ) {
       return "scan-status scan-status-success";
     }
 
@@ -139,24 +158,82 @@ const Dashboard = () => {
 
   return (
     <main className="dashboard-page">
-      <aside className="dashboard-sidebar">
-        <Link to="/" className="dashboard-brand">
-          <span className="dashboard-brand-mark">
-            <ShieldCheck size={23} />
-          </span>
-          <span>
-            <strong>CyberGuard</strong>
-            <small>NG SECURITY PLATFORM</small>
-          </span>
-        </Link>
+      <aside
+        className={`dashboard-sidebar ${
+          mobileMenuOpen ? "dashboard-sidebar-open" : ""
+        }`}
+      >
+        <div className="dashboard-sidebar-header">
+          <Link
+            to="/"
+            className="dashboard-brand"
+            onClick={closeMobileMenu}
+          >
+            <span className="dashboard-brand-mark">
+              <ShieldCheck size={23} />
+            </span>
+            <span>
+              <strong>CyberGuard</strong>
+              <small>NG SECURITY PLATFORM</small>
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            className="dashboard-mobile-close"
+            onClick={closeMobileMenu}
+            aria-label="Close navigation"
+          >
+            <X size={21} />
+          </button>
+        </div>
 
         <div className="dashboard-nav-label">WORKSPACE</div>
 
-        <nav className="dashboard-nav">
-          <Link to="/dashboard" className="dashboard-nav-link active">
+        <nav className="dashboard-nav" aria-label="Dashboard navigation">
+          <a
+            href="#overview"
+            className={`dashboard-nav-link ${
+              activeSection === "overview" ? "active" : ""
+            }`}
+            onClick={() => navigateToSection("overview")}
+          >
             <LayoutDashboard size={19} />
             <span>Overview</span>
-          </Link>
+          </a>
+
+          <a
+            href="#security-tools"
+            className={`dashboard-nav-link ${
+              activeSection === "security-tools" ? "active" : ""
+            }`}
+            onClick={() => navigateToSection("security-tools")}
+          >
+            <Shield size={19} />
+            <span>Security tools</span>
+          </a>
+
+          <a
+            href="#scan-history"
+            className={`dashboard-nav-link ${
+              activeSection === "scan-history" ? "active" : ""
+            }`}
+            onClick={() => navigateToSection("scan-history")}
+          >
+            <History size={19} />
+            <span>Scan history</span>
+          </a>
+
+          <a
+            href="#account-information"
+            className={`dashboard-nav-link ${
+              activeSection === "account-information" ? "active" : ""
+            }`}
+            onClick={() => navigateToSection("account-information")}
+          >
+            <UserCircle size={19} />
+            <span>My account</span>
+          </a>
         </nav>
 
         <div className="dashboard-sidebar-card">
@@ -164,7 +241,9 @@ const Dashboard = () => {
             <LockKeyhole size={18} />
           </div>
           <strong>Stay protected</strong>
-          <p>Review your digital security with the CyberGuard toolkit.</p>
+          <p>
+            Review your digital security with the CyberGuard toolkit.
+          </p>
           <span className="sidebar-card-status">
             <span />
             Platform workspace
@@ -176,25 +255,42 @@ const Dashboard = () => {
             <div className="dashboard-avatar">
               <UserRound size={18} />
             </div>
-            <div>
+            <div className="dashboard-sidebar-user-details">
               <strong>{user?.full_name || "User"}</strong>
               <span>{user?.role || "Member"}</span>
             </div>
           </div>
 
-          <button onClick={handleLogout} className="dashboard-logout">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="dashboard-logout"
+          >
             <LogOut size={18} />
             <span>Sign out</span>
           </button>
         </div>
       </aside>
 
+      {mobileMenuOpen && (
+        <button
+          type="button"
+          className="dashboard-mobile-overlay"
+          onClick={closeMobileMenu}
+          aria-label="Close navigation menu"
+        />
+      )}
+
       <section className="dashboard-main">
-        <header className="dashboard-topbar">
-          <div>
-            <span className="dashboard-eyebrow">SECURITY WORKSPACE</span>
+        <header className="dashboard-topbar" id="overview">
+          <div className="dashboard-topbar-heading">
+            <span className="dashboard-eyebrow">
+              SECURITY WORKSPACE
+            </span>
             <h1>Overview</h1>
-            <p>Monitor your security activity and access your tools.</p>
+            <p>
+              Monitor your security activity and access your tools.
+            </p>
           </div>
 
           <div className="dashboard-topbar-right">
@@ -202,6 +298,7 @@ const Dashboard = () => {
               <span />
               Workspace active
             </div>
+
             <div className="dashboard-user">
               <div className="dashboard-avatar">
                 <UserRound size={18} />
@@ -211,6 +308,16 @@ const Dashboard = () => {
                 <span>{user?.role || "Member"}</span>
               </div>
             </div>
+
+            <button
+              type="button"
+              className="dashboard-mobile-menu-button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <Menu size={22} />
+            </button>
           </div>
         </header>
 
@@ -224,7 +331,10 @@ const Dashboard = () => {
               Take control of your digital security. Run assessments,
               review your activity and keep your accounts protected.
             </p>
-            <Link to="/tools/password" className="dashboard-primary-action">
+            <Link
+              to="/tools/password"
+              className="dashboard-primary-action"
+            >
               Explore password security
               <ArrowUpRight size={17} />
             </Link>
@@ -275,7 +385,9 @@ const Dashboard = () => {
                 <CheckCircle2 size={19} />
               </span>
             </div>
-            <strong>{user?.is_verified ? "Verified" : "Unverified"}</strong>
+            <strong>
+              {user?.is_verified ? "Verified" : "Unverified"}
+            </strong>
             <small>
               {user?.is_verified
                 ? "Email verification completed"
@@ -284,12 +396,19 @@ const Dashboard = () => {
           </article>
         </section>
 
-        <section className="dashboard-section">
+        <section
+          className="dashboard-section"
+          id="security-tools"
+        >
           <div className="dashboard-section-heading">
             <div>
-              <span className="dashboard-eyebrow">SECURITY TOOLKIT</span>
+              <span className="dashboard-eyebrow">
+                SECURITY TOOLKIT
+              </span>
               <h2>Explore your tools</h2>
-              <p>Choose a security assessment to get started.</p>
+              <p>
+                Choose a security assessment to get started.
+              </p>
             </div>
             <span className="dashboard-tool-count">04 TOOLS</span>
           </div>
@@ -304,8 +423,16 @@ const Dashboard = () => {
                     <div className="dashboard-tool-icon">
                       <Icon size={22} />
                     </div>
-                    <span className={tool.available ? "tool-state available" : "tool-state upcoming"}>
-                      {tool.available ? "AVAILABLE" : "COMING SOON"}
+                    <span
+                      className={
+                        tool.available
+                          ? "tool-state available"
+                          : "tool-state upcoming"
+                      }
+                    >
+                      {tool.available
+                        ? "AVAILABLE"
+                        : "COMING SOON"}
                     </span>
                   </div>
 
@@ -327,6 +454,7 @@ const Dashboard = () => {
                   to={tool.path}
                   className="dashboard-tool-card"
                   key={tool.title}
+                  onClick={closeMobileMenu}
                 >
                   {content}
                 </Link>
@@ -343,20 +471,30 @@ const Dashboard = () => {
           </div>
         </section>
 
-        <section className="dashboard-history">
+        <section
+          className="dashboard-history"
+          id="scan-history"
+        >
           <div className="dashboard-history-heading">
             <div>
-              <span className="dashboard-eyebrow">YOUR ACTIVITY</span>
+              <span className="dashboard-eyebrow">
+                YOUR ACTIVITY
+              </span>
               <h2>
                 <History size={20} />
                 Recent scan history
               </h2>
-              <p>Your latest recorded security assessments.</p>
+              <p>
+                Your latest recorded security assessments.
+              </p>
             </div>
 
             <button
+              type="button"
               className="dashboard-refresh"
-              onClick={() => setRefreshKey((current) => current + 1)}
+              onClick={() =>
+                setRefreshKey((current) => current + 1)
+              }
               disabled={historyLoading}
             >
               <RefreshCw size={16} />
@@ -377,8 +515,13 @@ const Dashboard = () => {
             <div className="dashboard-history-message">
               <ShieldCheck size={30} />
               <strong>No scans yet</strong>
-              <span>Your completed security assessments will appear here.</span>
-              <Link to="/tools/password">Run your first assessment</Link>
+              <span>
+                Your completed security assessments will appear here.
+              </span>
+              <Link to="/tools/password">
+                Run your first assessment
+                <ChevronRight size={15} />
+              </Link>
             </div>
           ) : (
             <div className="dashboard-history-table-wrap">
@@ -395,10 +538,16 @@ const Dashboard = () => {
                 <tbody>
                   {scans.map((scan) => (
                     <tr key={scan.id}>
-                      <td>{scan.scan_type.replace(/_/g, " ")}</td>
-                      <td className="scan-target">{scan.target}</td>
                       <td>
-                        <span className={getStatusClass(scan.status)}>
+                        {scan.scan_type.replace(/_/g, " ")}
+                      </td>
+                      <td className="scan-target">
+                        {scan.target}
+                      </td>
+                      <td>
+                        <span
+                          className={getStatusClass(scan.status)}
+                        >
                           {scan.status}
                         </span>
                       </td>
@@ -412,7 +561,10 @@ const Dashboard = () => {
           )}
         </section>
 
-        <section className="dashboard-account">
+        <section
+          className="dashboard-account"
+          id="account-information"
+        >
           <div className="dashboard-account-heading">
             <UserRound size={20} />
             <div>
@@ -436,11 +588,15 @@ const Dashboard = () => {
             </div>
             <div>
               <span>Account status</span>
-              <strong>{user?.is_active ? "Active" : "Inactive"}</strong>
+              <strong>
+                {user?.is_active ? "Active" : "Inactive"}
+              </strong>
             </div>
             <div>
               <span>Email verification</span>
-              <strong>{user?.is_verified ? "Verified" : "Not verified"}</strong>
+              <strong>
+                {user?.is_verified ? "Verified" : "Not verified"}
+              </strong>
             </div>
           </div>
         </section>
